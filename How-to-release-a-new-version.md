@@ -11,9 +11,8 @@ TeamCity will
 2. **deploy**: once the tag is created two jobs (for Scala 2.11 and 2.12) will be triggered that will build and deploy Abris into Maven repo.
 
 ### Manual part
-1. merge release branch back to develop
-2. create release notes for new version
-3. Release artifact on oss.sonatype
+1. Go to https://oss.sonatype.org/#stagingRepositories. Find zacoabsa-.... Release or drop the artefacts.
+2. Merge the release branch into develop and delete the release branch.
 
 ## Manual release on laptop
 1. Merge all changes into develop.
