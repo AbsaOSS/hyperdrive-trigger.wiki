@@ -16,12 +16,12 @@ The following explanations are mainly to understand the submission of yarn jobs 
   - `SparkSubmit`
     - `main` -> `doSubmit` -> `submit` -> `doRunMain` -> `runMain` -> `prepareSubmitEnvironment`
     - [prepareSubmitEnvironment](https://github.com/apache/spark/blob/v3.2.0/core/src/main/scala/org/apache/spark/deploy/SparkSubmit.scala#L220) returns among others the main class to execute.
-      - and the config is also looked up here. (TODO: Reference)
       - Also, login with keytab and principal is done here. https://github.com/apache/spark/blob/v3.2.0/core/src/main/scala/org/apache/spark/deploy/SparkSubmit.scala#L359
       - Return the Yarn Client main class, which is [org.apache.spark.deploy.yarn.YarnClusterApplication](https://github.com/apache/spark/blob/v3.2.0/resource-managers/yarn/src/main/scala/org/apache/spark/deploy/yarn/Client.scala#L1666)
 
   - `org.apache.spark.deploy.yarn.Client`
     - `YarnClusterApplication.start` -> `Client.run` -> `Client.submitApplication`
+    - `__spark_conf__.zip` archive is created here: https://github.com/apache/spark/blob/v3.2.1/resource-managers/yarn/src/main/scala/org/apache/spark/deploy/yarn/Client.scala#L750
     - The upload of jars happens here: https://github.com/apache/spark/blob/v3.2.0/resource-managers/yarn/src/main/scala/org/apache/spark/deploy/yarn/Client.scala#L391
     - [submitApplication](https://github.com/apache/spark/blob/v3.2.0/resource-managers/yarn/src/main/scala/org/apache/spark/deploy/yarn/Client.scala#L391) calls `yarnClient.createApplication()` and then `yarnClient.submitApplication(ApplicationSubmissionContext)`
 
