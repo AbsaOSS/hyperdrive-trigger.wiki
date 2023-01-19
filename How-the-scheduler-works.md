@@ -3,7 +3,7 @@ This document contains links to source code. It is recommended to follow along i
 ## Job Scheduler main loop
 The [JobScheduler](https://github.com/AbsaOSS/hyperdrive-trigger/blob/v0.5.14/src/main/scala/za/co/absa/hyperdrive/trigger/scheduler/JobScheduler.scala) runs in a while loop and at the end of the iteration, it sleeps for 5 seconds (by default, configurable through `scheduler.heart.beat`), that's the [HEART_BEAT](https://github.com/AbsaOSS/hyperdrive-trigger/blob/v0.5.14/src/main/scala/za/co/absa/hyperdrive/trigger/scheduler/JobScheduler.scala#L48)
 
-The loop can be interrupted by calling a REST API, `/admin/stopManager` and restarted by `/admin/startManager`
+The loop can be interrupted by calling a REST API endpoint, `/admin/stopManager` and restarted by `/admin/startManager`
 
 ## Workflow distribution
 The different instances of Hyperdrive-Trigger coordinate through a central Postgres database. Coordination is required around the current number of instances. Work is distributed on the granularity of `Workflow`s. I.e. one instance is responsible for running the sensor of that workflow and also to execute the job submissions of that workflow. To that end, the `workflow` table contains a column `scheduler_instance_id`, which shows to which instance a workflow belongs. If `scheduler_instance_id` is `NULL`, it means that the workflow has not been associated yet.
