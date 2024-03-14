@@ -10,3 +10,8 @@
 * Go to the release page, and add release notes, and publish the release.
 * Approve the changes in the generated pull request
 * Delete the release branch
+
+# Deploy to Maven Central with Github Actions
+## Automatic part
+* Run the https://github.com/AbsaOSS/hyperdrive-trigger/actions/workflows/deploy.yml workflow.
+  * As tag, provide the release tag from the previous section (e.g. `v0.5.22`)
