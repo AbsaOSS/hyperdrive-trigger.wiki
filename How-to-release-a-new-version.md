@@ -15,3 +15,6 @@
 ## Automatic part
 * Run the https://github.com/AbsaOSS/hyperdrive-trigger/actions/workflows/deploy.yml workflow.
   * As tag, provide the release tag from the previous section (e.g. `v0.5.22`)
+
+## Manual part
+* Log in to oss.sonatype.org, go to Staging repositories, and release the repository.
